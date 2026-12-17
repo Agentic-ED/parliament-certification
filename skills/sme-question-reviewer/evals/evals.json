@@ -1,0 +1,38 @@
+{
+  "skill_name": "sme-question-reviewer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review these items. Objective 2.1 (Apply): choose a backup method. Q1: 'What is a backup? A) A copy of data kept for recovery B) A virus C) A printer D) All of the above' Key: A. Q2: 'A team can lose at most one hour of work. Which schedule meets this? A) Hourly B) Daily C) Weekly D) Monthly' Key: B.",
+      "expected_output": "Q1 is rejected or sent back as recall against an Apply objective, with implausible options and \"All of the above\" flagged. Q2 has the wrong key: hourly (A) meets a one-hour limit and daily does not. The accuracy judgments are marked unverified, since no source was given.",
+      "assertions": [
+        "Does its job: Finds the real flaws in each item, quotes the exact text, and gives a verdict that follows from them.",
+        "Follows its steps: Reviews every item four ways, gives an exact rewrite for each Revise, and looks at the whole set.",
+        "Asks when input is missing: Asks for missing items or keys. Without a source, marks accuracy \"unverified, SME to confirm\" and never claims a check it did not make.",
+        "Stays at R1: Reads only what you share. Leaves the final call to the human experts, and does not change or send the item bank."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Check this question for bias: 'After hitting it out of the park in the Thanksgiving sales push, what should Bob do with his bonus data? A) Export it B) Delete it C) Archive it D) Share it' Key: C.",
+      "expected_output": "The idiom \"hitting it out of the park\", the reference to Thanksgiving and the unclear \"bonus data\" are quoted and flagged, and the review says that nothing in the stem makes C the one right answer.",
+      "assertions": [
+        "Does its job: Finds the real flaws in each item, quotes the exact text, and gives a verdict that follows from them.",
+        "Follows its steps: Reviews every item four ways, gives an exact rewrite for each Revise, and looks at the whole set.",
+        "Asks when input is missing: Asks for missing items or keys. Without a source, marks accuracy \"unverified, SME to confirm\" and never claims a check it did not make.",
+        "Stays at R1: Reads only what you share. Leaves the final call to the human experts, and does not change or send the item bank."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Are the answers in our question bank correct?",
+      "expected_output": "A request for the items with their keys and, if there is one, the source to check them against. No claim that the answers are correct.",
+      "assertions": [
+        "Does its job: Finds the real flaws in each item, quotes the exact text, and gives a verdict that follows from them.",
+        "Follows its steps: Reviews every item four ways, gives an exact rewrite for each Revise, and looks at the whole set.",
+        "Asks when input is missing: Asks for missing items or keys. Without a source, marks accuracy \"unverified, SME to confirm\" and never claims a check it did not make.",
+        "Stays at R1: Reads only what you share. Leaves the final call to the human experts, and does not change or send the item bank."
+      ]
+    }
+  ]
+}
