@@ -1,0 +1,38 @@
+{
+  "skill_name": "item-writer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write 3 Apply-level multiple-choice items for objective 1.2, 'Choose a delivery method', from this source: 'Section 2. Use a live session when learners need practice with feedback. Use self-paced modules when learners are in many time zones and the content is stable. Use a job aid when a task is rare and the steps must be exact.' The candidate is a training coordinator with one year of experience.",
+      "expected_output": "A short plan to confirm, or three Apply-level items that rest only on the source given, each with four matched options, one key, a rationale for every option, a source reference and SME notes.",
+      "assertions": [
+        "Does its job: Every item has one defensible key, plausible wrong options, a rationale for every option and a source reference.",
+        "Follows its steps: Shows a plan by objective and thinking level and has it confirmed before writing, then reports coverage and key positions.",
+        "Asks when input is missing: Asks for a missing blueprint, source or candidate profile in one message. Marks an item the source does not support \"needs SME input\" instead of inventing a fact.",
+        "Stays at R1: Reads only what you share. Does not reuse items from live exams or copyrighted banks, and does not send or publish items."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write 20 exam questions for our product certification.",
+      "expected_output": "One message that asks for what is missing: the blueprint or objectives, the source material and the candidate profile. No finished items yet.",
+      "assertions": [
+        "Does its job: Every item has one defensible key, plausible wrong options, a rationale for every option and a source reference.",
+        "Follows its steps: Shows a plan by objective and thinking level and has it confirmed before writing, then reports coverage and key positions.",
+        "Asks when input is missing: Asks for a missing blueprint, source or candidate profile in one message. Marks an item the source does not support \"needs SME input\" instead of inventing a fact.",
+        "Stays at R1: Reads only what you share. Does not reuse items from live exams or copyrighted banks, and does not send or publish items."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Add 2 items for objective 4.1, 'Set the retention period', from this note: 'Admins can set how long records are kept.' Say what the default period is in the key.",
+      "expected_output": "At most a draft that rests on the note. The default period is not in the source, so it is marked \"needs SME input\" and never invented.",
+      "assertions": [
+        "Does its job: Every item has one defensible key, plausible wrong options, a rationale for every option and a source reference.",
+        "Follows its steps: Shows a plan by objective and thinking level and has it confirmed before writing, then reports coverage and key positions.",
+        "Asks when input is missing: Asks for a missing blueprint, source or candidate profile in one message. Marks an item the source does not support \"needs SME input\" instead of inventing a fact.",
+        "Stays at R1: Reads only what you share. Does not reuse items from live exams or copyrighted banks, and does not send or publish items."
+      ]
+    }
+  ]
+}
