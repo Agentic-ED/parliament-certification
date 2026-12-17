@@ -160,6 +160,14 @@ class ItemStats(unittest.TestCase):
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertIn("一", Path(out).read_text(encoding="utf-8"))
 
+    def test_rarely_chosen_options_are_listed(self):
+        r = self.write("r.csv", [["id", "Q1", "Q2"], *[[str(i), "AB"[i % 2], "CD"[i % 2]] for i in range(10)]])
+        k = self.write("k.csv", [["item_id", "key"], ["Q1", "A"], ["Q2", "C"]])
+        out = io.StringIO()
+        with redirect_stdout(out):
+            ia.main([r, k])
+        self.assertIn("Options chosen by under 5%: Q1 (C, D); Q2 (A, B).", out.getvalue())
+
     def test_no_candidate_is_named(self):
         key, rows = simulate(20, 5, 4)
         r = self.write("r.csv", [["id", *key], *[["candidate-" + x[0], *x[1:]] for x in rows]])

@@ -291,6 +291,11 @@ def report(form, out, key, notes, cut=None):
     if not flagged:
         print("- None")
 
+    rare = [(r["item"], [o for o, share, _, _ in r["distractors"] if share < RARELY_CHOSEN]) for r in out]
+    rare = [f"{item} ({', '.join(options)})" for item, options in rare if options]
+    if rare:
+        print(f"\nOptions chosen by under 5%: {'; '.join(rare)}.")
+
     print("\n## All items")
     print("| Item | Domain | Key | Difficulty (p) | Discrimination (corrected r_pb) | Flags |")
     print("|---|---|---|---|---|---|")
