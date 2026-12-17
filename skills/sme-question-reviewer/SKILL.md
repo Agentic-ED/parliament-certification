@@ -58,6 +58,8 @@ If the items or their keys are missing, ask for them before you start.
 - **Revise:** it can be fixed and still test the same thing. Give the exact rewrite.
 - **Reject:** no option can be defended as the key, it is off the blueprint, or fixing it would mean writing a different item. You may suggest a new item, marked as new.
 
+Check every rewrite and new item against the same four lists before you give it. Make sure only one option can be defended. Name any fact you added that the person did not give, so the SME can confirm it.
+
 ### 3. Look at the whole set
 
 Check how often each position is the key (flag one above 35% in a set of 10 or more), items that give away others, and duplicates. Name the objectives that rejected items leave short.
