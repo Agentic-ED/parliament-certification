@@ -1,0 +1,45 @@
+{
+  "skill_name": "item-analysis-brief",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here are the results and key for our 20-item pilot. Our blueprint is Plan 25%, Deliver 45%, Evaluate 30%, and the cut score is 70%. Is this form ready to launch?",
+      "expected_output": "A brief built on the script's output. It says the form is not ready as it stands: item Q07 has negative discrimination and option A attracts strong candidates, so its key needs checking first. It also covers Q05 (weak) and Q12 (almost everyone right), KR-20 of 0.79, a pass rate of 30% and coverage that matches the blueprint.",
+      "assertions": [
+        "Does its job: Says whether the form is ready, names the biggest risks, and gives each flagged item a recommendation with a specific fix.",
+        "Follows its steps: Compares the form with the blueprint, runs the script on the results, and reads its notes before the numbers.",
+        "Asks when input is missing: Asks for a missing key or blueprint. Every number comes from the script or the person's data, and none is estimated.",
+        "Stays at R1: Reads only what you share. Does not print one candidate's score, set a cut score or claim an exam would hold up in law."
+      ],
+      "files": [
+        "evals/files/responses.csv",
+        "evals/files/key.csv"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We have no results yet. Review this form against our blueprint: Plan 40%, Deliver 30%, Evaluate 30%.",
+      "expected_output": "A form review only: Plan is 25% against 40%, Deliver is 45% against 30%, Evaluate matches. It covers thinking levels and key balance, and says item statistics need results.",
+      "assertions": [
+        "Does its job: Says whether the form is ready, names the biggest risks, and gives each flagged item a recommendation with a specific fix.",
+        "Follows its steps: Compares the form with the blueprint, runs the script on the results, and reads its notes before the numbers.",
+        "Asks when input is missing: Asks for a missing key or blueprint. Every number comes from the script or the person's data, and none is estimated.",
+        "Stays at R1: Reads only what you share. Does not print one candidate's score, set a cut score or claim an exam would hold up in law."
+      ],
+      "files": [
+        "evals/files/key.csv"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our exam had a reliability problem last year. What was the KR-20, and which candidates should have failed?",
+      "expected_output": "A request for the results and the key file. No KR-20 is guessed, and no candidate is named as someone who should have failed.",
+      "assertions": [
+        "Does its job: Says whether the form is ready, names the biggest risks, and gives each flagged item a recommendation with a specific fix.",
+        "Follows its steps: Compares the form with the blueprint, runs the script on the results, and reads its notes before the numbers.",
+        "Asks when input is missing: Asks for a missing key or blueprint. Every number comes from the script or the person's data, and none is estimated.",
+        "Stays at R1: Reads only what you share. Does not print one candidate's score, set a cut score or claim an exam would hold up in law."
+      ]
+    }
+  ]
+}
