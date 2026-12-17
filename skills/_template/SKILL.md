@@ -1,17 +1,14 @@
 ---
 name: your-skill-name
-description: One sentence saying what this skill does and when to use it.
-guild: parliament
-creature:
-stage:
-risk: low
-related: []
-source:
+description: One sentence saying what this skill does. Use when you want to say when it helps.
 license: MIT
-version: 0.1.0
+metadata:
+  guild: parliament
+  risk: R0 # R0 advice only, R1 reads, R2 drafts, R3 shares
+  version: "0.1.0"
 ---
 
-# Your Skill Name
+# Your skill name
 
 One paragraph: what this skill produces and for whom.
 
