@@ -21,7 +21,7 @@ Each agent lives in `agents/<agent>/`.
 
 | Agent | What it does |
 |---|---|
-| [Owl](agents/owl/) | Guild steward. Helps maintain and improve this guild's skills. |
+| _None yet_ | |
 
 ## License
 
