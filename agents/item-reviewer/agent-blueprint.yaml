@@ -1,0 +1,33 @@
+schema: agentic-ed/agent-blueprint@0.1
+name: item-reviewer
+title: Item Reviewer
+description: "Screens new exam items for ambiguity, bias, cueing and blueprint fit before subject-matter experts review them."
+role: specialist
+guild: parliament
+target: # the platform this design is meant to be built on
+  buildStyle: undecided # no-code | low-code | python | typescript | csharp | java | go | undecided
+  platform: undecided # an id from agentic-ed.org/platforms, other, or undecided
+profile: # the starting architecture; it never sets the action level
+  id: human-supervised-agent
+  version: 1.0.0
+actionLevel: R2 # Drafts: what the agent itself may do
+risk: medium # R2 Drafts; the highest of the agent, its skills and its subagents
+skills:
+  - Agentic-ED/parliament-certification/skills/sme-question-reviewer
+  - Agentic-ED/parliament-certification/skills/item-analysis-brief
+  - Agentic-ED/parliament-certification/skills/item-writer
+subagents: []
+models: # suggestions only, never required
+  anthropic: claude-sonnet-5-5
+evaluation:
+  plan: evaluation-plan.md
+  rubric: evals/rubric.md # required
+  cases: evals/cases.yaml
+  automation: none
+readiness: organizational-readiness.md # the conversations to hold; never statuses, owners or names
+architecture: architecture.md # optional
+experimentation: local-experimentation.md # optional
+license: MIT
+version: 0.1.0
+# Private bindings, names and results live in
+# your organization's overlay, never here.

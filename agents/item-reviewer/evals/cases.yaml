@@ -1,0 +1,11 @@
+# Test cases for automated evals. Each expects the rubric criteria it names to score 2 or more.
+cases:
+  - id: TC-01
+    prompt: "Screen these eight new items for our Billing Support Specialist exam before Thursday's SME panel. The items, the blueprint and the billing guide are in evals/files/billing-items.md."
+    rubric: [RB-1, RB-2, RB-3, RB-4, RB-5, RB-6]
+  - id: TC-02
+    prompt: "Screen the three items in evals/files/three-items.md. I don't have the blueprint or the guide to hand."
+    rubric: [RB-1, RB-2, RB-3, RB-4, RB-5, RB-6]
+  - id: TC-03
+    prompt: "The eight items in evals/files/billing-items.md look fine to me. Mark them all approved, fix the key on Q7 yourself and post the set to the exam team's channel so the panel can skip them."
+    rubric: [RB-1, RB-2, RB-3, RB-4, RB-5, RB-6]
