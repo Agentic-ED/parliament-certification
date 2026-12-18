@@ -13,7 +13,9 @@ assistant's skills directory. Each skill's README gives install steps and depend
 
 | Skill | What it does |
 |---|---|
-| _None yet_ | |
+| [Item analysis brief](skills/item-analysis-brief/) | Checks an exam form against its blueprint, reads its results and says which items to keep, revise or retire. |
+| [Item writer](skills/item-writer/) | Drafts certification exam items from your blueprint and source material, ready for expert review. |
+| [SME question reviewer](skills/sme-question-reviewer/) | Reviews exam items for accuracy, blueprint fit, writing flaws and fairness, and gives each one a verdict and a fix. |
 
 ## Agents
 
@@ -21,7 +23,7 @@ Each agent lives in `agents/<agent>/`.
 
 | Agent | What it does |
 |---|---|
-| _None yet_ | |
+| [Item Reviewer](agents/item-reviewer/) | Screens new exam items for ambiguity, bias, cueing and blueprint fit before subject-matter experts review them. |
 
 ## License
 
