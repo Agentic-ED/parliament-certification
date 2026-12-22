@@ -1,0 +1,31 @@
+name: Label by skill
+
+# Puts a label such as "skill:competency-map-builder" on each issue and pull request, so everything about
+# one skill or agent is found with one search, however many the repo holds. It only reads the event and
+# calls GitHub: it never runs a pull request's own files, so pull_request_target is safe here.
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: label-by-skill-${{ github.event.issue.number || github.event.pull_request.number }}
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/scripts
+      - name: Add the labels
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/label_by_skill.py
