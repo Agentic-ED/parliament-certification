@@ -1,0 +1,35 @@
+name: README tables
+
+# Keeps the Skills and Agents tables in README.md the same as the folders on main, however a change got there:
+# the website, the command line, or a pull request made by hand. It commits straight to main, and only README.md.
+# A branch rule that requires a check on main refuses that commit, and this run then fails and says so.
+
+on:
+  push:
+    branches: [main]
+    paths: ["skills/**", "agents/**", ".github/workflows/readme-tables.yml", ".github/scripts/readme_tables.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme-tables
+
+jobs:
+  tables:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Write the tables
+        run: python3 .github/scripts/readme_tables.py
+      - name: Commit README.md if it changed
+        run: |
+          git diff --quiet -- README.md && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the skills and agents tables" -- README.md
+          git pull --rebase origin main
+          git push origin HEAD:main || { echo "::error::GitHub refused the commit to main. A branch rule on main may require a check that this commit does not have."; exit 1; }
