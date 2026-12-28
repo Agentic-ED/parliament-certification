@@ -11,6 +11,8 @@ from pathlib import Path
 import yaml
 
 SETTINGS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+# Ours, not the format's: the stages the website can list a skill under. A skill may leave the stage out.
+STAGES = ["analyze", "design", "generate", "individualize", "evaluate"]
 FRONT = re.compile(r"^---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|$)", re.S)
 
 
@@ -63,6 +65,9 @@ def problems(folder):
             odd = [str(k) for k, v in metadata.items() if not isinstance(v, str)]
             if odd:
                 out.append(f"These metadata values must be text: {', '.join(odd)}. Put quotes around them.")
+            stage = metadata.get("stage")
+            if isinstance(stage, str) and stage and stage not in STAGES:
+                out.append(f'The stage "{stage}" is not one the website lists. Use one of: {", ".join(STAGES)}.')
     return out
 
 
