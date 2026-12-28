@@ -43,3 +43,7 @@ Copy this folder into your assistant's skills directory.
 ## Dependencies
 
 <!-- Tools, connectors, or other skills this one needs. Write "None" if none. -->
+
+## Tested
+
+<!-- One line, as TESTING.md at the top of the repo shows: the date, the assistant, checks passed with the skill and without it, runs for each prompt. Say what you did not test. -->
