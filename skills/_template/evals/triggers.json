@@ -1,0 +1,4 @@
+[
+  { "query": "A request that should use this skill.", "should_trigger": true },
+  { "query": "A request on the same subject that should not.", "should_trigger": false }
+]
