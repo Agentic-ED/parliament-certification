@@ -46,6 +46,15 @@ The useful ones are the near misses: requests on the same subject that belong to
 each one without naming the skill, and note whether the assistant used it. If it is used when it should not be, or
 missed when it should be, change the `description` in `SKILL.md`, not the instructions.
 
+Give every request its material, the ones that should not use the skill too. A request that says "see the attached
+syllabus" with nothing attached tests nothing: the assistant stops to ask for the file and never chooses a skill.
+State the material in the sentence, or name a sample file in a `files` list, the way `evals/evals.json` does, and
+put that file in front of the assistant when you ask:
+
+```json
+{ "query": "Show me which week teaches each competency. The map and syllabus are attached.", "should_trigger": true, "files": ["evals/files/course.md"] }
+```
+
 ## 4. Put the result in your pull request
 
 One line in the pull request, and the same line under "Tested" in the skill's `README.md`:
@@ -70,6 +79,10 @@ Open the skill's folder and ask:
 For a change to a skill, say "against the version on main" in place of "without it". For step 3, ask:
 
 > Use skill-creator to check this skill's description against evals/triggers.json.
+
+Its own trigger script sends only the sentence, without the files, and counts a run only when the skill is the first
+thing the assistant reaches for. So ask it to put each request's files in the folder first, and to count a run when
+the skill is used at any point.
 
 It reads our `evals/evals.json` as it is. It may suggest changes to the skill: take the ones the results support,
 and send them as a pull request like any other change.
