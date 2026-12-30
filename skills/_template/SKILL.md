@@ -1,5 +1,5 @@
 ---
-name: your-skill-name
+name: parliament-your-skill-name
 description: One sentence saying what this skill does. Use when you want to say when it helps.
 license: MIT
 metadata:

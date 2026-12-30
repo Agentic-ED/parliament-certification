@@ -22,7 +22,7 @@ Once the skill is installed, you do not call it by name. Ask your assistant in y
 
 If your assistant does not pick the skill up, name it:
 
-> Use the your-skill-name skill. [Then your request.]
+> Use the parliament-your-skill-name skill. [Then your request.]
 
 ### What you get back
 

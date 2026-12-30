@@ -1,6 +1,6 @@
 name: Label by skill
 
-# Puts a label such as "skill:competency-map-builder" on each issue and pull request, so everything about
+# Puts a label such as "skill:colony-competency-map-builder" on each issue and pull request, so everything about
 # one skill or agent is found with one search, however many the repo holds. It only reads the event and
 # calls GitHub: it never runs a pull request's own files, so pull_request_target is safe here.
 

@@ -1,5 +1,5 @@
 ---
-name: sme-question-reviewer
+name: parliament-sme-question-reviewer
 description: Reviews certification or assessment exam items the way a subject-matter expert and an item-review panel would. Checks technical accuracy, blueprint fit, item-writing flaws and fairness, then gives each item an Accept, Revise or Reject verdict with specific fixes. Use when someone asks to review, critique, check or audit exam questions, test items or an item bank before expert sign-off or publication.
 license: MIT
 metadata:

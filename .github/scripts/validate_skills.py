@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Checks every folder in skills/ against the Agent Skills format (agentskills.io/specification).
+"""Checks every folder in skills/ against the Agent Skills format (agentskills.io/specification), and that
+every skill and agent folder's name starts with this Guild's short name ("hive-workshop-run-of-show").
 
 The same rules as src/lib/data/skill-format.ts in the website repo: change both together.
 Folders whose name starts with "_" are templates and are skipped. Needs Python 3 and pyyaml.
@@ -18,6 +19,23 @@ FRONT = re.compile(r"^---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|$)", re.S)
 
 def text(value):
     return isinstance(value, str) and bool(value.strip())
+
+
+def guild():
+    """This Guild's short name, as skills/_template/SKILL.md gives it. None until the template is filled in."""
+    try:
+        front = yaml.safe_load(FRONT.match(Path("skills/_template/SKILL.md").read_text(encoding="utf-8")).group(1))
+        name = front["metadata"]["guild"]
+    except (OSError, AttributeError, KeyError, TypeError, yaml.YAMLError):
+        return None
+    return name if isinstance(name, str) and name.isalpha() and name.islower() else None
+
+
+def prefix_problem(folder, home):
+    """Two Guilds may keep a skill with the same short name, so each folder carries its Guild's name in front."""
+    if home and not (folder.name.startswith(home + "-") and len(folder.name) > len(home) + 1):
+        return f'The folder name starts with the Guild\'s name. Rename it to "{home}-{folder.name}".'
+    return None
 
 
 def problems(folder):
@@ -72,16 +90,18 @@ def problems(folder):
 
 
 def main():
-    root = Path("skills")
-    folders = sorted(p for p in root.iterdir() if p.is_dir() and p.name[0] not in "_.") if root.is_dir() else []
+    home = guild()
+    found = {top: sorted(p for p in Path(top).iterdir() if p.is_dir() and p.name[0] not in "_.") if Path(top).is_dir() else [] for top in ("skills", "agents")}
+    folders = found["skills"]
     failed = 0
-    for folder in folders:
-        for problem in problems(folder):
+    for folder in folders + found["agents"]:
+        named = prefix_problem(folder, home)
+        for problem in ([named] if named else []) + (problems(folder) if folder in folders else []):
             failed += 1
             # GitHub reads "%" and line ends in an annotation as its own marks.
             line = f"{folder.name}: {problem}".replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
             print(f"::error::{line}")
-    print(f"Checked {len(folders)} skill folders. Problems found: {failed}.")
+    print(f"Checked {len(folders)} skill folders and {len(found['agents'])} agent folders. Problems found: {failed}.")
     return 1 if failed else 0
 
 
