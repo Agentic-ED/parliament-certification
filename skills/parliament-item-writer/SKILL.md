@@ -1,5 +1,5 @@
 ---
-name: item-writer
+name: parliament-item-writer
 description: Drafts certification exam items (multiple choice, multiple response and scenario-based) from an exam blueprint, a job-task analysis or source material, with keys, rationales, thinking levels and source references. Use when someone asks to write exam questions, build or expand an item bank, create practice or certification test items, or turn a blueprint or objectives into questions.
 license: MIT
 metadata:

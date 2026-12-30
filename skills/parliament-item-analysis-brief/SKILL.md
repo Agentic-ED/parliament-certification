@@ -1,5 +1,5 @@
 ---
-name: item-analysis-brief
+name: parliament-item-analysis-brief
 description: Checks how a certification exam and its items perform. Reviews blueprint coverage, thinking levels and key balance, and, when there are results, item statistics such as difficulty, discrimination, distractors and reliability. Then recommends which items to keep, revise or retire. Use when someone shares exam results or pilot data, asks how an exam or its items are doing, wants an item analysis, or asks whether a form is ready to launch.
 license: MIT
 compatibility: "Scripts need Python 3.9 or later."

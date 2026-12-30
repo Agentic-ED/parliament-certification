@@ -17,5 +17,5 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install pyyaml==6.0.5
-      - name: Check each skill against the Agent Skills format
+      - name: Check each skill against the Agent Skills format, and each folder name for its Guild
         run: python3 .github/scripts/validate_skills.py

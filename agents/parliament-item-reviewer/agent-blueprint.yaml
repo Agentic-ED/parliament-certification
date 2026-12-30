@@ -1,5 +1,5 @@
 schema: agentic-ed/agent-blueprint@0.1
-name: item-reviewer
+name: parliament-item-reviewer
 title: Item Reviewer
 description: "Screens new exam items for ambiguity, bias, cueing and blueprint fit before subject-matter experts review them."
 role: specialist
@@ -13,9 +13,9 @@ profile: # the starting architecture; it never sets the action level
 actionLevel: R2 # Drafts: what the agent itself may do
 risk: medium # R2 Drafts; the highest of the agent, its skills and its subagents
 skills:
-  - Agentic-ED/parliament-certification/skills/sme-question-reviewer
-  - Agentic-ED/parliament-certification/skills/item-analysis-brief
-  - Agentic-ED/parliament-certification/skills/item-writer
+  - Agentic-ED/parliament-certification/skills/parliament-sme-question-reviewer
+  - Agentic-ED/parliament-certification/skills/parliament-item-analysis-brief
+  - Agentic-ED/parliament-certification/skills/parliament-item-writer
 subagents: []
 models: # suggestions only, never required
   anthropic: claude-sonnet-5-5
