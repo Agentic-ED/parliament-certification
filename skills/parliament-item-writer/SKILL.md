@@ -8,6 +8,7 @@ metadata:
   stage: generate
   risk: R1 # Reads; blast radius: only you
   version: "0.1.0"
+  icon: "quill"
 ---
 
 # Item writer
